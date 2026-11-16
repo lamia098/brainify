@@ -17,7 +17,8 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    // Use Postgres automatically when DB_URL points at one (Neon on Laravel Cloud), SQLite otherwise.
+    'default' => env('DB_CONNECTION', str_starts_with((string) env('DB_URL', ''), 'postgres') ? 'pgsql' : 'sqlite'),
 
     /*
     |--------------------------------------------------------------------------
