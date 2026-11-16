@@ -4,7 +4,7 @@
 @section('content')
 <div class="auth__intro">
   <h1>خطوة أخيرة</h1>
-  <p>تم التحقق من <b dir="ltr" data-masked-phone>{{ \App\Services\Phone::mask($phone) }}</b>. بماذا نناديك؟ سنطبع اسمك على بطاقة الصعود.</p>
+  <p>تم التحقق من <b dir="ltr" data-masked-phone>{{ \App\Services\Phone::mask($phone) }}</b>. بماذا نناديك؟ سنطبع اسمك على إيصال الترحيب.</p>
 </div>
 
 <form class="stack" method="post" action="{{ route('auth.profile.store') }}" novalidate>

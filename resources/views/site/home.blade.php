@@ -82,10 +82,10 @@
 <section class="section section--tight" id="how">
   <div class="container">
     <div class="section__head section__head--center">
-      <h2>أربع خطوات قبل الإقلاع</h2>
+      <h2>أربع خطوات وينطلق مقطعك</h2>
     </div>
     <ol class="tcards">
-      <li class="tcard"><span class="tcard__no">1</span><h3>أنشئ حسابك</h3><p>واستلم بطاقة الصعود باسمك، ثم أضف علامتك التجارية.</p></li>
+      <li class="tcard"><span class="tcard__no">1</span><h3>أنشئ حسابك</h3><p>واستلم إيصال الترحيب باسمك، ثم أضف علامتك التجارية.</p></li>
       <li class="tcard"><span class="tcard__no">2</span><h3>اربط حساباتك</h3><p>تسجيل دخول آمن من المنصة نفسها، وتلغي الربط متى شئت.</p></li>
       <li class="tcard"><span class="tcard__no">3</span><h3>ارفع وافحص</h3><p>اختر المنصة، واستلم تقريرًا كاملًا مع وصف وهاشتاقات مقترحة.</p></li>
       <li class="tcard"><span class="tcard__no">4</span><h3>انشر وتابع</h3><p>انشر من Brainify وتابع حالة المقطع حتى يظهر على حسابك.</p></li>
@@ -171,7 +171,7 @@
         <svg class="spark spark--w1" aria-hidden="true"><use href="#star4"/></svg>
         <svg class="spark spark--w2" aria-hidden="true"><use href="#star4"/></svg>
         <svg class="night__cat" aria-hidden="true"><use href="#cat"/></svg>
-        <h2>مقطعك القادم يستحق فحصًا قبل الإقلاع</h2>
+        <h2>مقطعك القادم يستحق أن يلمع</h2>
         <p>أنشئ حسابك، واربط منصاتك، وارفع أول مقطع.</p>
         @auth
           <a class="btn btn--lg btn--light" href="{{ route('videos.index') }}">افحص مقطعًا</a>

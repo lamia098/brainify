@@ -1118,3 +1118,5 @@ h1, h2, h3 { color: var(--ink); }
 .receipt__welcome span { display: block; font: 400 44px/1.15 var(--script); color: var(--rose); }
 .receipt__welcome b { margin-top: 6px; font: 800 28px/1.4 var(--display); }
 
+/* printed name in the same script as "Welcome to Brainify," */
+.receipt__welcome b { margin-top: 2px; font: 700 54px/1.25 "Pinyon Script", "Aref Ruqaa", cursive; color: #3B1C29; }
