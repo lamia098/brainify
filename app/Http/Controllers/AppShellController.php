@@ -4,13 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-/** The installed app opens here: brand splash, then sign-in (or the dashboard when signed in). */
+/** The installed app opens here: brand splash, then the same home page as the website. */
 class AppShellController extends Controller
 {
     public function splash(Request $request)
     {
         return view('app-shell.splash', [
-            'next' => $request->user() ? route('dashboard') : route('login'),
+            'next' => route('home'),
         ]);
     }
 

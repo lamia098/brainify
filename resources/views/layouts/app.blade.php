@@ -73,7 +73,6 @@
     <div class="main">
       <header class="topbar">
         <button class="icon-btn sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="القائمة" data-sidebar-toggle><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
-        <span class="topbar__brand">@include('partials.wordmark', ['href' => route('dashboard')])</span>
         <h1>@yield('heading')</h1>
         <div class="topbar__actions">@yield('actions')</div>
       </header>
