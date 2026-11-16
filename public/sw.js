@@ -1,5 +1,5 @@
 /* Brainify service worker: cache the app shell, network-first for pages, offline fallback. */
-const VERSION = 'brainify-v7';
+const VERSION = 'brainify-v8';
 const SHELL = ['/offline', '/css/brainify.css?v=6', '/js/brainify.js?v=6', '/icons/icon-192.png', '/img/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
