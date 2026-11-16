@@ -1,5 +1,5 @@
 @extends('layouts.site')
-@section('title', 'افحص مقطعك قبل أن تنشره')
+@section('title', 'الصفحة الرئيسية')
 
 @section('content')
 {{-- HERO with a looping demo of the product ------------------------------------ --}}
