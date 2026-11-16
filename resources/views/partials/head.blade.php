@@ -5,7 +5,7 @@
 <meta name="description" content="Brainify يقيّم مقاطعك التسويقية قبل نشرها على تيك توك وسناب شات وإكس، ويكتب الوصف والهاشتاقات، وينشرها من مكان واحد.">
 <meta name="theme-color" content="#FFF7F9">
 <meta property="og:title" content="Brainify | منصة المحتوى التسويقي">
-<meta property="og:description" content="اعرف إن كان مقطعك سيبيع قبل أن تنشره.">
+<meta property="og:description" content="اعرف قوة مقطعك قبل أن تنشره.">
 <link rel="icon" href="{{ asset('img/favicon.svg') }}" type="image/svg+xml">
 <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
 <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">

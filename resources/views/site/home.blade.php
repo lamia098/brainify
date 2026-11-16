@@ -13,7 +13,7 @@
         <svg class="i" aria-hidden="true"><use href="#p-TikTok"/></svg><svg class="i" aria-hidden="true"><use href="#p-Snapchat"/></svg><svg class="i" aria-hidden="true"><use href="#p-X"/></svg>
         تيك توك وسناب شات وإكس
       </p>
-      <h1 id="hero-title">اعرف إن كان مقطعك سيبيع، قبل أن تنشره</h1>
+      <h1 id="hero-title">اعرف قوة مقطعك قبل أن تنشره</h1>
       <p class="hero3__lede">ارفع المقطع واختر المنصة، ويقيّمه Brainify على ثمانية معايير تسويقية وشروط المنصة التقنية، ثم يكتب الوصف والهاشتاقات وينشره على حسابك.</p>
       <div class="hero3__cta">
         @auth

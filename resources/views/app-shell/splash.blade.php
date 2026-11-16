@@ -14,7 +14,7 @@
     <div class="splash__center">
       @include('partials.folder-mark', ['class' => 'splash__folder'])
       <p class="splash__mark" dir="ltr">Brainify</p>
-      <p class="splash__tag">اعرف إن كان مقطعك سيبيع، قبل أن تنشره</p>
+      <p class="splash__tag">اعرف قوة مقطعك قبل أن تنشره</p>
     </div>
 
     <a class="splash__skip" href="{{ $next }}" data-splash-skip>تخطي</a>
