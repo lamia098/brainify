@@ -52,7 +52,6 @@
           <h4>تواصل</h4>
           <ul>
             <li><a href="mailto:lamia16160@gmail.com" dir="ltr">lamia16160@gmail.com</a></li>
-            <li><a href="tel:+966558016160" dir="ltr">055 801 6160</a></li>
             <li><a href="https://wa.me/966558016160" rel="noopener">واتساب</a></li>
             <li><a href="https://github.com/lamia098" rel="noopener">GitHub</a></li>
             <li><a href="https://x.com/UUAAEU" rel="noopener">X</a></li>

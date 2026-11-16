@@ -18,7 +18,7 @@
     <h2>حذف الحساب</h2>
     <p>يمكنك حذف حسابك وكل بياناته في أي وقت من صفحة الحساب.</p>
     <h2>التواصل</h2>
-    <p>لأي سؤال أو طلب بخصوص بياناتك: البريد <a href="mailto:lamia16160@gmail.com" dir="ltr">lamia16160@gmail.com</a>، أو الجوال <a href="tel:+966558016160" dir="ltr">055 801 6160</a>.</p>
+    <p>لأي سؤال أو طلب بخصوص بياناتك: البريد <a href="mailto:lamia16160@gmail.com" dir="ltr">lamia16160@gmail.com</a>، أو <a href="https://wa.me/966558016160" rel="noopener">واتساب</a>.</p>
   </article>
 </div>
 @endsection
