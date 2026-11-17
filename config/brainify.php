@@ -89,6 +89,38 @@ return [
 
     'tones' => ['ودية وقريبة', 'جريئة وواثقة', 'حماسية', 'فخمة وراقية', 'مرحة', 'مهنية', 'إلهامية'],
 
+    // ---- Subscriptions (prices in SAR; yearly = 10 months, two months free) ----
+    // null limit = unlimited. Checks = video reviews, posts = Studio generations, both per calendar month.
+    'plans' => [
+        'free' => [
+            'name' => 'مجانية', 'latin' => 'Free', 'pattern' => 'kikko', 'tagline' => 'للتجربة والبداية',
+            'monthly' => 0, 'yearly' => 0,
+            'limits' => ['checks' => 3, 'posts' => 15, 'brands' => 1],
+            'features' => ['3 فحوص مقاطع بالشهر', '15 منشور بالشهر', 'علامة تجارية واحدة', 'النشر على تيك توك وإكس'],
+        ],
+        'pro' => [
+            'name' => 'برو', 'latin' => 'Pro', 'pattern' => 'shippo', 'tagline' => 'لصانعة المحتوى والمشروع الصغير', 'featured' => true,
+            'monthly' => 49, 'yearly' => 490,
+            'limits' => ['checks' => 30, 'posts' => 300, 'brands' => 3],
+            'features' => ['30 فحص مقطع بالشهر', '300 منشور بالشهر', '3 علامات تجارية', 'النشر على تيك توك وإكس'],
+        ],
+        'business' => [
+            'name' => 'بزنس', 'latin' => 'Business', 'pattern' => 'hanabishi', 'tagline' => 'للوكالات والفرق',
+            'monthly' => 149, 'yearly' => 1490,
+            'limits' => ['checks' => null, 'posts' => null, 'brands' => 10],
+            'features' => ['فحوص مقاطع بلا حد', 'منشورات بلا حد', '10 علامات تجارية', 'أولوية في الدعم'],
+        ],
+    ],
+
+    // Moyasar (moyasar.com): mada, Apple Pay, Visa/Mastercard, STC Pay. Test keys start with pk_test_/sk_test_.
+    'billing' => [
+        'publishable_key' => env('MOYASAR_PUBLISHABLE_KEY'),
+        'secret_key' => env('MOYASAR_SECRET_KEY'),
+        'methods' => array_values(array_filter(explode(',', env('MOYASAR_METHODS', 'creditcard,stcpay')))),
+        // the owner's accounts always get the top plan, no payment needed
+        'owner_emails' => array_values(array_filter(array_map('trim', explode(',', env('BRAINIFY_OWNER_EMAILS', 'lamia16160@gmail.com'))))),
+    ],
+
     'plan_statuses' => [
         'planned' => 'مخطط له',
         'ready' => 'جاهز',

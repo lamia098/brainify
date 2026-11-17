@@ -57,6 +57,7 @@
         @endforeach
         <span class="side-nav__group">الإعدادات</span>
         <a href="{{ route('brands.index') }}" data-tour="brands" @if(str_starts_with($current, 'brands')) aria-current="page" @endif><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>العلامات التجارية</a>
+        <a href="{{ route('billing') }}" @if(str_starts_with($current, 'billing')) aria-current="page" @endif><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>الاشتراك</a>
         <a href="{{ route('account') }}" data-tour="account" @if(str_starts_with($current, 'account')) aria-current="page" @endif><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>الحساب</a>
       </nav>
 

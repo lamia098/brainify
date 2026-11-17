@@ -33,6 +33,14 @@ class VideoController extends BrainifyController
 
     public function store(Request $request)
     {
+        if (! $request->user()->canUse('checks')) {
+            $msg = $request->user()->limitMessage('checks');
+
+            return $request->wantsJson()
+                ? response()->json(['ok' => false, 'message' => $msg, 'upgrade' => route('billing')], 402)
+                : redirect()->route('billing')->with('toast', $msg);
+        }
+
         $max = (int) config('brainify.video.max_mb');
         $data = $request->validate([
             'video' => ['required', 'file', 'mimes:'.implode(',', config('brainify.video.mimes')), 'max:'.($max * 1024)],

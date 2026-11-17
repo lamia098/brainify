@@ -32,6 +32,9 @@ class StudioController extends BrainifyController
     public function post(Request $request): JsonResponse
     {
         $data = $this->validateGenerate($request, multi: false);
+        if ($limited = $this->overLimit($request, 1)) {
+            return $limited;
+        }
         $data['provider'] ??= $request->user()->ai_provider;
         $brand = $this->ownBrand($request, $data['brand_id']);
 
@@ -50,6 +53,9 @@ class StudioController extends BrainifyController
     public function multi(Request $request): JsonResponse
     {
         $data = $this->validateGenerate($request, multi: true);
+        if ($limited = $this->overLimit($request, count($data['platforms']))) {
+            return $limited;
+        }
         $data['provider'] ??= $request->user()->ai_provider;
         $brand = $this->ownBrand($request, $data['brand_id']);
 
@@ -108,6 +114,17 @@ class StudioController extends BrainifyController
     }
 
     // ------------------------------------------------------------------
+
+    /** Plan limit for posts this month; a JSON answer the Studio can show, or null when there is room. */
+    private function overLimit(Request $request, int $needed): ?JsonResponse
+    {
+        $user = $request->user();
+        if ($user->canUse('posts', $needed)) {
+            return null;
+        }
+
+        return response()->json(['ok' => false, 'message' => $user->limitMessage('posts'), 'upgrade' => route('billing')], 402);
+    }
 
     private function validateGenerate(Request $request, bool $multi): array
     {

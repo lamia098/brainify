@@ -1,4 +1,4 @@
-{{-- Brainify mark: Lamia's cat on the pink polka-dot folder (same as the app icon). --}}
+{{-- Brainify mark: Lamia's cat on the indigo and gold folder (same as the app icon). --}}
 <span class="folder {{ $class ?? '' }}" aria-hidden="true">
   <span class="folder__back"></span>
   <span class="folder__front"></span>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AppShellController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LibraryController;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 // ---- public site ----
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/terms', [PageController::class, 'terms'])->name('terms');
+Route::get('/pricing', [BillingController::class, 'pricing'])->name('pricing');
 
 // ---- installed app (PWA): brand splash first ----
 Route::get('/app', [AppShellController::class, 'splash'])->name('app.splash');
@@ -94,6 +96,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/videos/{video}/status', [VideoController::class, 'status'])->name('videos.status');
     Route::get('/videos/{video}/file', [VideoController::class, 'stream'])->name('videos.file');
     Route::delete('/videos/{video}', [VideoController::class, 'destroy'])->name('videos.destroy');
+
+    // Subscriptions (Moyasar)
+    Route::get('/billing', [BillingController::class, 'index'])->name('billing');
+    Route::get('/billing/checkout/{plan}/{period}', [BillingController::class, 'checkout'])->name('billing.checkout')->middleware('throttle:20,1');
+    Route::get('/billing/callback', [BillingController::class, 'callback'])->name('billing.callback')->middleware('throttle:20,1');
 
     Route::get('/account', [AccountController::class, 'edit'])->name('account');
     Route::put('/account/preferences', [AccountController::class, 'updatePreferences'])->name('account.preferences');

@@ -20,7 +20,15 @@
 <head>@include('partials.head')</head>
 <body class="boarding-body">
   <main class="boarding" id="main">
-    <div class="printer" aria-hidden="true"><span class="printer__slot"></span></div>
+    <div class="printer printer--vintage" aria-hidden="true">
+      <span class="printer__crown"></span>
+      <span class="printer__dial"><i></i></span>
+      <span class="printer__plate" dir="ltr">Brainify</span>
+      <span class="printer__crank"></span>
+      <span class="printer__rivet printer__rivet--a"></span><span class="printer__rivet printer__rivet--b"></span>
+      <span class="printer__rivet printer__rivet--c"></span><span class="printer__rivet printer__rivet--d"></span>
+      <span class="printer__slot"></span>
+    </div>
     <div class="receipt-wrap">
       <article class="receipt" aria-label="إيصال الترحيب">
         <header class="receipt__brand">

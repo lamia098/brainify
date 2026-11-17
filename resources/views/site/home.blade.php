@@ -163,6 +163,17 @@
   </div>
 </section>
 
+{{-- PLANS ----------------------------------------------------------------- --}}
+<section class="section section--tight" id="pricing">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <h2>باقات تناسب حجم شغلك</h2>
+      <p class="section__lede">ابدأ مجانًا، ورقِّ باقتك متى احتجت فحوصًا ومنشورات أكثر.</p>
+    </div>
+    @include('partials.pricing', ['plans' => config('brainify.plans'), 'current' => auth()->user()?->currentPlan()])
+  </div>
+</section>
+
 {{-- CTA (night, like the identity background) -------------------------------- --}}
 <section class="night">
   <div class="container">

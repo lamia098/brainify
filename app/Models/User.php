@@ -25,6 +25,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'phone_verified_at' => 'datetime',
             'onboarded_at' => 'datetime',
+            'plan_ends_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -58,5 +59,70 @@ class User extends Authenticatable
     public function initials(): string
     {
         return mb_substr(trim($this->name), 0, 1);
+    }
+
+    // ---------------- subscription ----------------
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function isOwner(): bool
+    {
+        return $this->email && in_array(strtolower($this->email), array_map('strtolower', config('brainify.billing.owner_emails', [])), true);
+    }
+
+    /** The plan in force now: a paid plan until it ends, then free. The owner always has the top plan. */
+    public function currentPlan(): string
+    {
+        if ($this->isOwner()) {
+            return 'business';
+        }
+        $plan = $this->plan ?: 'free';
+        if ($plan !== 'free' && (! $this->plan_ends_at || $this->plan_ends_at->isPast())) {
+            return 'free';
+        }
+
+        return array_key_exists($plan, config('brainify.plans')) ? $plan : 'free';
+    }
+
+    public function planInfo(): array
+    {
+        return config('brainify.plans.'.$this->currentPlan());
+    }
+
+    /** null = unlimited */
+    public function limit(string $key): ?int
+    {
+        return $this->planInfo()['limits'][$key] ?? null;
+    }
+
+    public function usage(string $key): int
+    {
+        $since = now()->startOfMonth();
+
+        return match ($key) {
+            'checks' => $this->videos()->where('created_at', '>=', $since)->count(),
+            'posts' => GeneratedContent::whereIn('brand_id', $this->brands()->select('id'))->where('created_at', '>=', $since)->count(),
+            'brands' => $this->brands()->count(),
+            default => 0,
+        };
+    }
+
+    /** Is there room for $needed more of $key under the current plan? */
+    public function canUse(string $key, int $needed = 1): bool
+    {
+        $limit = $this->limit($key);
+
+        return $limit === null || $this->usage($key) + $needed <= $limit;
+    }
+
+    public function limitMessage(string $key): string
+    {
+        $limit = $this->limit($key);
+        $what = ['checks' => "{$limit} فحوص مقاطع بالشهر", 'posts' => "{$limit} منشور بالشهر", 'brands' => "عدد العلامات التجارية: {$limit}"][$key] ?? '';
+
+        return "وصلت حد باقتك ({$what}). رقِّ باقتك لتكمل.";
     }
 }

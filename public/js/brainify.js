@@ -30,6 +30,7 @@
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.ok === false) {
       const first = data.errors ? Object.values(data.errors)[0]?.[0] : null;
+      if (data.upgrade) setTimeout(() => { location.href = data.upgrade; }, 2400);
       throw new Error(first || data.message || 'حدث خطأ غير متوقع. حاول مرة أخرى.');
     }
     return data;
@@ -519,6 +520,7 @@
         try { data = JSON.parse(xhr.responseText); } catch {}
         if (xhr.status < 300 && data.redirect) { location.href = data.redirect; return; }
         const first = data.errors ? Object.values(data.errors)[0]?.[0] : null;
+        if (data.upgrade) setTimeout(() => { location.href = data.upgrade; }, 2400);
         toast(first || data.message || (xhr.status === 413 ? 'حجم الملف أكبر من المسموح على الخادم.' : 'تعذّر رفع المقطع.'));
         btn.disabled = false; bar.hidden = true;
         $('span', btn).textContent = 'ارفع وافحص المقطع';

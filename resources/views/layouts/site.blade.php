@@ -10,6 +10,7 @@
         <a href="{{ route('home') }}#review">تحليل المقاطع</a>
         <a href="{{ route('home') }}#features">المزايا</a>
         <a href="{{ route('home') }}#how">طريقة العمل</a>
+        <a href="{{ route('pricing') }}">الباقات</a>
       </nav>
       <div class="site-header__actions">
         @auth
@@ -39,6 +40,7 @@
             <li><a href="{{ route('home') }}#review">تحليل المقاطع</a></li>
             <li><a href="{{ route('home') }}#features">المزايا</a></li>
             <li><a href="{{ route('home') }}#how">طريقة العمل</a></li>
+            <li><a href="{{ route('pricing') }}">الباقات</a></li>
           </ul>
         </div>
         <div>

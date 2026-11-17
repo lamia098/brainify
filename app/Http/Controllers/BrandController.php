@@ -23,6 +23,10 @@ class BrandController extends BrainifyController
 
     public function store(Request $request)
     {
+        if (! $request->user()->canUse('brands')) {
+            return redirect()->route('billing')->with('toast', $request->user()->limitMessage('brands'));
+        }
+
         $brand = $request->user()->brands()->create($this->validated($request));
         $request->session()->put('brand_id', $brand->id);
 
