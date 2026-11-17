@@ -133,6 +133,8 @@
           <p style="padding:0 20px 18px"><a class="btn btn--secondary btn--block" href="{{ route('videos.show', $video) }}">المحاولة مجددًا</a></p>
         @endif
       </section>
+    @elseif($video->status !== 'uploaded' && in_array($video->platform, ['tiktok', 'x'], true) && ! auth()->user()->allows('publish'))
+      @include('partials.locked', ['title' => 'النشر المباشر 🔒', 'text' => 'النشر من Brainify على تيك توك وإكس متاح في باقة برو وبزنس. تقدرين تنسخين الوصف وتنزّلين المقطع وتنشرينه بنفسك.'])
     @elseif($video->status !== 'uploaded' && $video->platform === 'tiktok')
       {{-- ---------- TikTok: panel built from creator info (TikTok UX guidelines) ---------- --}}
       <section class="card publish">

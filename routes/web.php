@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DesignerController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PhoneAuthController;
@@ -96,6 +97,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/videos/{video}/status', [VideoController::class, 'status'])->name('videos.status');
     Route::get('/videos/{video}/file', [VideoController::class, 'stream'])->name('videos.file');
     Route::delete('/videos/{video}', [VideoController::class, 'destroy'])->name('videos.destroy');
+
+    // Designer: post designs, motion graphics, Sora videos
+    Route::get('/designer', [DesignerController::class, 'index'])->name('designer.index');
+    Route::post('/designer/design', [DesignerController::class, 'design'])->name('designer.design')->middleware('throttle:10,1');
+    Route::post('/designer/motion', [DesignerController::class, 'motion'])->name('designer.motion')->middleware('throttle:10,1');
+    Route::post('/designer/sora', [DesignerController::class, 'sora'])->name('designer.sora')->middleware('throttle:4,1');
+    Route::get('/designer/{design}/status', [DesignerController::class, 'status'])->name('designer.status')->middleware('throttle:60,1');
+    Route::get('/designer/{design}/{which}', [DesignerController::class, 'file'])->name('designer.file')->whereIn('which', ['image', 'video']);
+    Route::delete('/designer/{design}', [DesignerController::class, 'destroy'])->name('designer.destroy');
 
     // Subscriptions (Moyasar)
     Route::get('/billing', [BillingController::class, 'index'])->name('billing');

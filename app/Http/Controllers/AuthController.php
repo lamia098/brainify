@@ -19,7 +19,8 @@ class AuthController extends Controller
         $otpPhone = $request->session()->get('otp_phone');
 
         return view('auth.login', [
-            'via' => $otpPhone ? 'phone' : ($request->query('via') === 'email' ? 'email' : ($request->query('via') ?: 'phone')),
+            'via' => self::phoneEnabled() && ($otpPhone || $request->query('via') !== 'email') ? 'phone' : 'email',
+            'phoneEnabled' => self::phoneEnabled(),
             'otpPhone' => $otpPhone,
             'countries' => \App\Services\Phone::COUNTRIES,
             'google' => (bool) config('brainify.oauth.google.client_id'),
@@ -58,11 +59,20 @@ class AuthController extends Controller
 
     public function showRegister()
     {
-        return view('auth.register');
+        return view('auth.register', ['emailSignup' => (bool) config('brainify.signup.email'), 'google' => (bool) config('brainify.oauth.google.client_id')]);
+    }
+
+    /** SMS codes are only real when an SMS provider is set; with the log driver the phone option stays hidden. */
+    public static function phoneEnabled(): bool
+    {
+        return config('brainify.sms.driver') !== 'log';
     }
 
     public function register(Request $request)
     {
+        if (! config('brainify.signup.email')) {
+            return redirect()->route('register')->with('status', 'يتم إنشاء الحساب بحساب Google للتأكد من أنه حساب حقيقي.');
+        }
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],

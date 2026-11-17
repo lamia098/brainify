@@ -63,6 +63,11 @@ class User extends Authenticatable
 
     // ---------------- subscription ----------------
 
+    public function designs(): HasMany
+    {
+        return $this->hasMany(Design::class);
+    }
+
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
@@ -106,6 +111,8 @@ class User extends Authenticatable
             'checks' => $this->videos()->where('created_at', '>=', $since)->count(),
             'posts' => GeneratedContent::whereIn('brand_id', $this->brands()->select('id'))->where('created_at', '>=', $since)->count(),
             'brands' => $this->brands()->count(),
+            'designs' => $this->designs()->whereIn('kind', ['image', 'motion'])->where('created_at', '>=', $since)->count(),
+            'sora' => $this->designs()->where('kind', 'sora')->where('created_at', '>=', $since)->count(),
             default => 0,
         };
     }
@@ -118,10 +125,32 @@ class User extends Authenticatable
         return $limit === null || $this->usage($key) + $needed <= $limit;
     }
 
+    public function canSeeDesigner(): bool
+    {
+        return config('brainify.designer_public') || $this->isOwner();
+    }
+
+    /** Paid-only features (planner, publish, sora). */
+    public function allows(string $feature): bool
+    {
+        $v = $this->planInfo()['limits'][$feature] ?? false;
+
+        return $v === null || (bool) $v;
+    }
+
+    public function lockMessage(string $feature): string
+    {
+        return [
+            'planner' => 'خطة المحتوى متاحة في باقة برو وبزنس.',
+            'publish' => 'النشر المباشر متاح في باقة برو وبزنس. تقدر تنزّل المقطع والوصف وتنشرهم يدويًا.',
+            'sora' => 'فيديو AI متاح في باقة بزنس.',
+        ][$feature] ?? 'هذي الميزة متاحة في الباقات المدفوعة.';
+    }
+
     public function limitMessage(string $key): string
     {
         $limit = $this->limit($key);
-        $what = ['checks' => "{$limit} فحوص مقاطع بالشهر", 'posts' => "{$limit} منشور بالشهر", 'brands' => "عدد العلامات التجارية: {$limit}"][$key] ?? '';
+        $what = ['checks' => "{$limit} فحوص مقاطع بالشهر", 'posts' => "{$limit} منشور بالشهر", 'brands' => "عدد العلامات التجارية: {$limit}", 'designs' => "{$limit} تصميم وموشن بالشهر", 'sora' => $limit ? "{$limit} فيديو AI بالشهر" : 'فيديو AI متاح في باقة بزنس'][$key] ?? '';
 
         return "وصلت حد باقتك ({$what}). رقِّ باقتك لتكمل.";
     }

@@ -4,20 +4,22 @@
 @section('content')
 <div class="auth__intro">
   <h1>أهلًا بك</h1>
-  <p>سجّل الدخول أو أنشئ حسابًا بالطريقة الأسهل لك.</p>
+  <p>ادخل بحساب Google، أو بالبريد إذا عندك حساب.</p>
 </div>
 
 @if(session('status'))<p class="alert alert--ok" role="status">{{ session('status') }}</p>@endif
 
 @include('partials.sso')
 
+@if($phoneEnabled ?? true)
 <div class="segmented segmented--full" role="tablist" aria-label="طريقة الدخول" data-tabs>
   <a role="tab" href="{{ route('login', ['via' => 'phone']) }}" aria-selected="{{ $via === 'phone' ? 'true' : 'false' }}" data-tab="phone"><span>رقم الجوال</span></a>
   <a role="tab" href="{{ route('login', ['via' => 'email']) }}" aria-selected="{{ $via === 'email' ? 'true' : 'false' }}" data-tab="email"><span>البريد الإلكتروني</span></a>
 </div>
+@endif
 
 {{-- ---------- phone ---------- --}}
-<div role="tabpanel" data-panel="phone" @if($via !== 'phone') hidden @endif>
+<div role="tabpanel" data-panel="phone" @if($via !== 'phone' || ! ($phoneEnabled ?? true)) hidden @endif>
   @if($otpPhone)
     <form class="stack" method="post" action="{{ route('phone.verify') }}" novalidate data-otp-form>
       @csrf
@@ -82,7 +84,7 @@
     <label class="check"><input type="checkbox" name="remember" value="1"> تذكرني على هذا الجهاز</label>
     <button class="btn btn--lg btn--block" type="submit">تسجيل الدخول</button>
   </form>
-  <p class="auth__switch" style="margin-top:16px">ليس لديك حساب؟ <a class="link" href="{{ route('register') }}">أنشئ حسابًا بالبريد</a></p>
+  <p class="auth__switch" style="margin-top:16px">ليس لديك حساب؟ <a class="link" href="{{ route('register') }}">أنشئ حسابًا</a></p>
 </div>
 
 <p class="auth__fine">بالمتابعة، أنت توافق على <a class="link" href="{{ route('terms') }}">الشروط وسياسة الخصوصية</a>.</p>

@@ -18,6 +18,9 @@ class PhoneAuthController extends Controller
 {
     public function send(Request $request, SmsSender $sms)
     {
+        if (! AuthController::phoneEnabled()) {
+            return redirect()->route('login', ['via' => 'email'])->with('status', 'الدخول برقم الجوال غير متاح حاليًا. استخدم حساب Google.');
+        }
         $data = $request->validate([
             'country' => ['required', Rule::in(array_keys(Phone::COUNTRIES))],
             'phone' => ['required', 'string', 'max:20'],

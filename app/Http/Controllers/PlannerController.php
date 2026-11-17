@@ -25,6 +25,9 @@ class PlannerController extends BrainifyController
 
     public function generate(Request $request, BrainifyAi $ai)
     {
+        if (! $request->user()->allows('planner')) {
+            return redirect()->route('billing')->with('toast', $request->user()->lockMessage('planner'));
+        }
         $platforms = array_keys(config('brainify.platforms'));
         $data = $request->validate([
             'brand_id' => ['required', 'integer'],

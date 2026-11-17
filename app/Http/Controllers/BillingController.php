@@ -25,7 +25,7 @@ class BillingController extends Controller
             'user' => $user,
             'plans' => config('brainify.plans'),
             'current' => $user->currentPlan(),
-            'usage' => collect(['checks' => 'فحوص المقاطع هذا الشهر', 'posts' => 'المنشورات هذا الشهر', 'brands' => 'العلامات التجارية'])
+            'usage' => collect(['checks' => 'فحوص المقاطع هذا الشهر', 'posts' => 'المنشورات هذا الشهر', 'designs' => 'التصاميم والموشن هذا الشهر', 'brands' => 'العلامات التجارية'])
                 ->map(fn ($label, $key) => ['label' => $label, 'used' => $user->usage($key), 'limit' => $user->limit($key)]),
             'payments' => $user->payments()->where('status', 'paid')->latest('paid_at')->limit(12)->get(),
             'live' => $this->ready(),

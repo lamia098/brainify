@@ -46,6 +46,14 @@ return [
         ],
     ],
 
+    // Real accounts only: new sign-ups go through Google (verified email). Email+password sign-up stays off unless email verification is set up.
+    // Designer stays private to the owner until it's approved; set BRAINIFY_DESIGNER_PUBLIC=true to open it to everyone.
+    'designer_public' => (bool) env('BRAINIFY_DESIGNER_PUBLIC', false),
+
+    'signup' => [
+        'email' => (bool) env('BRAINIFY_EMAIL_SIGNUP', false),
+    ],
+
     'sms' => [
         'driver' => env('BRAINIFY_SMS_DRIVER', 'log'),      // log | twilio | unifonic
         'twilio' => ['sid' => env('TWILIO_SID'), 'token' => env('TWILIO_TOKEN'), 'from' => env('TWILIO_FROM')],
@@ -95,20 +103,20 @@ return [
         'free' => [
             'name' => 'مجانية', 'latin' => 'Free', 'pattern' => 'kikko', 'tagline' => 'للتجربة والبداية',
             'monthly' => 0, 'yearly' => 0,
-            'limits' => ['checks' => 3, 'posts' => 15, 'brands' => 1],
-            'features' => ['3 فحوص مقاطع بالشهر', '15 منشور بالشهر', 'علامة تجارية واحدة', 'النشر على تيك توك وإكس'],
+            'limits' => ['checks' => 3, 'posts' => 15, 'brands' => 1, 'designs' => 5, 'sora' => 0, 'planner' => false, 'publish' => false],
+            'features' => ['3 فحوص مقاطع بالشهر', '15 منشور بالشهر', '5 تصاميم وموشن بالشهر', 'علامة تجارية واحدة', 'تنزيل الوصف والمقطع للنشر يدويًا'],
         ],
         'pro' => [
             'name' => 'برو', 'latin' => 'Pro', 'pattern' => 'shippo', 'tagline' => 'لصانعة المحتوى والمشروع الصغير', 'featured' => true,
             'monthly' => 49, 'yearly' => 490,
-            'limits' => ['checks' => 30, 'posts' => 300, 'brands' => 3],
-            'features' => ['30 فحص مقطع بالشهر', '300 منشور بالشهر', '3 علامات تجارية', 'النشر على تيك توك وإكس'],
+            'limits' => ['checks' => 30, 'posts' => 300, 'brands' => 3, 'designs' => 60, 'sora' => 0, 'planner' => true, 'publish' => true],
+            'features' => ['30 فحص مقطع بالشهر', '300 منشور بالشهر', '60 تصميم وموشن بالشهر', 'خطة محتوى يومية', 'النشر المباشر على تيك توك وإكس', '3 علامات تجارية'],
         ],
         'business' => [
             'name' => 'بزنس', 'latin' => 'Business', 'pattern' => 'hanabishi', 'tagline' => 'للوكالات والفرق',
             'monthly' => 149, 'yearly' => 1490,
-            'limits' => ['checks' => null, 'posts' => null, 'brands' => 10],
-            'features' => ['فحوص مقاطع بلا حد', 'منشورات بلا حد', '10 علامات تجارية', 'أولوية في الدعم'],
+            'limits' => ['checks' => null, 'posts' => null, 'brands' => 10, 'designs' => 300, 'sora' => 10, 'planner' => true, 'publish' => true],
+            'features' => ['كل مزايا برو بلا حد للفحوص والمنشورات', '300 تصميم وموشن بالشهر', '10 فيديوهات AI بالشهر', '10 علامات تجارية'],
         ],
     ],
 

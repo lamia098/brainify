@@ -6,7 +6,61 @@
 @endsection
 
 @section('content')
-<p class="page-intro">مرحبًا <span data-user-name>{{ auth()->user()->name }}</span>. هذه نظرة عامة على محتوى علاماتك التجارية.</p>
+@php
+  $doneCount = collect($guide)->where('done', true)->count();
+@endphp
+<section class="hello">
+  <div>
+    <p class="hello__hi">مرحبًا <span data-user-name>{{ auth()->user()->name }}</span></p>
+    <p class="hello__sub">هذي رئيسية Brainify. ابدأ من الخطوات تحت، أو افتح أي أداة مباشرة.</p>
+  </div>
+  <a class="hello__plan" href="{{ route('billing') }}"><span>باقتك</span><b>{{ $planName }}</b>@if($isFree)<em>رقِّ باقتك</em>@endif</a>
+</section>
+
+@if($doneCount < count($guide))
+<section class="card guide" aria-labelledby="guide-title">
+  <div class="card__head">
+    <h2 id="guide-title">ابدأ من هنا</h2>
+    <span class="guide__count">{{ $doneCount }} من {{ count($guide) }}</span>
+  </div>
+  <div class="guide__bar" aria-hidden="true"><i style="width: {{ round($doneCount * 100 / count($guide)) }}%"></i></div>
+  <ol class="guide__steps">
+    @foreach($guide as $i => $g)
+      <li class="guide__step {{ $g['done'] ? 'is-done' : '' }} {{ $g['locked'] ? 'is-locked' : '' }}">
+        <span class="guide__no">@if($g['done'])<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>@elseif($g['locked'])<svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>@else{{ $i + 1 }}@endif</span>
+        <div class="guide__text"><b>{{ $g['title'] }}</b><span>{{ $g['text'] }}</span></div>
+        @if($g['done'])
+          <span class="guide__done">تم</span>
+        @elseif($g['locked'])
+          <a class="btn btn--sm btn--secondary" href="{{ route('billing') }}">برو 🔒</a>
+        @else
+          <a class="btn btn--sm" href="{{ $g['route'] }}">{{ $g['cta'] }}</a>
+        @endif
+      </li>
+    @endforeach
+  </ol>
+</section>
+@endif
+
+<section class="apps" aria-label="الأدوات">
+  @php
+    $apps = [
+      ['videos.index', 'i-video', 'فحص المقاطع', 'درجة وملاحظات قبل النشر', false],
+      ['studio.index', 'i-pen', 'الاستوديو', 'يكتب المنشورات والهاشتاقات', false],
+      ['planner.index', 'i-calendar', 'خطة المحتوى', 'خطة يومية لحملتك', ! auth()->user()->allows('planner')],
+      ['library.index', 'i-library', 'المكتبة', 'كل ما كتبه Brainify', false],
+      ['brands.index', 'i-tag', 'العلامات', 'نبرة وجمهور ولون', false],
+    ];
+    if (auth()->user()->canSeeDesigner()) { array_splice($apps, 2, 0, [['designer.index', 'i-layers', 'المصمم', 'تصاميم وموشن جرافيكس', false]]); }
+  @endphp
+  @foreach($apps as [$r, $icon, $name, $desc, $locked])
+    <a class="app-tile {{ $locked ? 'is-locked' : '' }}" href="{{ $locked ? route('billing') : route($r) }}">
+      <span class="app-tile__icon"><svg aria-hidden="true"><use href="#{{ $icon }}"/></svg></span>
+      <b>{{ $name }}@if($locked) <svg class="i app-tile__lock" aria-label="مقفلة"><use href="#i-lock"/></svg>@endif</b>
+      <span>{{ $desc }}</span>
+    </a>
+  @endforeach
+</section>
 
 <div class="stats">
   <div class="stat"><span>العلامات التجارية</span><b>{{ $stats['brands'] }}</b></div>
@@ -57,12 +111,6 @@
       @endif
     </section>
 
-    <section class="quick" aria-label="اختصارات">
-      <a href="{{ route('videos.index') }}"><span class="list__icon"><svg aria-hidden="true"><use href="#i-video"/></svg></span><span><b>فحص مقطع</b><span>لتيك توك وسناب شات وإكس</span></span></a>
-      <a href="{{ route('studio.index') }}"><span class="list__icon"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><span><b>كتابة منشور</b><span>لمنصة واحدة أو عدة منصات</span></span></a>
-      <a href="{{ route('planner.index') }}"><span class="list__icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><span><b>خطة محتوى</b><span>حملة من 3 إلى 30 يومًا</span></span></a>
-      <a href="{{ route('brands.index', ['new' => 1]) }}"><span class="list__icon"><svg aria-hidden="true"><use href="#i-tag"/></svg></span><span><b>علامة تجارية جديدة</b><span>بنبرة وجمهور ولهجة مختلفة</span></span></a>
-    </section>
   </div>
 </div>
 @endif

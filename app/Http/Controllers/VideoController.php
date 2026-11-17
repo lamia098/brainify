@@ -98,6 +98,13 @@ class VideoController extends BrainifyController
     {
         $this->own($request, $video);
         abort_if($video->isLocked(), 409);
+        if (! $request->user()->allows('publish')) {
+            $msg = $request->user()->lockMessage('publish');
+
+            return $request->wantsJson()
+                ? response()->json(['ok' => false, 'message' => $msg, 'upgrade' => route('billing')], 402)
+                : redirect()->route('billing')->with('toast', $msg);
+        }
 
         if (! $video->brand) {
             return response()->json(['ok' => false, 'message' => 'اربط المقطع بعلامة تجارية أولًا.'], 422);

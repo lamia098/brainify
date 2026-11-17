@@ -8,10 +8,12 @@
     $user = auth()->user();
     $navBrands = $user->brands()->orderBy('name')->get(['id', 'name']);
     $navActive = session('brand_id') ?? $navBrands->first()?->id;
+    $designer = $user->canSeeDesigner();
     $nav = [
       ['dashboard', 'لوحة التحكم', 'i-dashboard', 'dashboard'],
       ['videos.index', 'فحص المقاطع', 'i-video', 'videos'],
       ['studio.index', 'الاستوديو', 'i-pen', 'studio'],
+      ...($designer ? [['designer.index', 'المصمم', 'i-layers', 'designer']] : []),
       ['planner.index', 'خطة المحتوى', 'i-calendar', 'planner'],
       ['library.index', 'المكتبة', 'i-library', 'library'],
     ];
@@ -19,7 +21,7 @@
       ['dashboard', 'الرئيسية', 'i-dashboard', 'dashboard'],
       ['videos.index', 'الفحص', 'i-video', 'videos'],
       ['studio.index', 'الاستوديو', 'i-pen', 'studio'],
-      ['planner.index', 'الخطة', 'i-calendar', 'planner'],
+      $designer ? ['designer.index', 'المصمم', 'i-layers', 'designer'] : ['planner.index', 'الخطة', 'i-calendar', 'planner'],
     ];
     $firstName = trim(explode(' ', trim($user->name))[0] ?? '');
     $tour = [
@@ -53,7 +55,7 @@
 
       <nav class="side-nav" aria-label="القائمة الرئيسية">
         @foreach($nav as [$route, $label, $icon, $prefix])
-          <a href="{{ route($route) }}" data-tour="{{ $prefix }}" @if(str_starts_with($current, $prefix)) aria-current="page" @endif><svg class="i" aria-hidden="true"><use href="#{{ $icon }}"/></svg>{{ $label }}</a>
+          <a href="{{ route($route) }}" data-tour="{{ $prefix }}" @if(str_starts_with($current, $prefix)) aria-current="page" @endif><svg class="i" aria-hidden="true"><use href="#{{ $icon }}"/></svg>{{ $label }}@if($prefix === 'planner' && ! $user->allows('planner'))<svg class="i side-nav__lock" aria-label="مقفلة"><use href="#i-lock"/></svg>@endif</a>
         @endforeach
         <span class="side-nav__group">الإعدادات</span>
         <a href="{{ route('brands.index') }}" data-tour="brands" @if(str_starts_with($current, 'brands')) aria-current="page" @endif><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>العلامات التجارية</a>

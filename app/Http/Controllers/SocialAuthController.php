@@ -65,6 +65,11 @@ class SocialAuthController extends Controller
 
         $isNew = ! $user;
         if ($isNew) {
+            // Real people only: a new account needs an email the provider has verified.
+            $verified = $provider === 'apple' || filter_var(data_get($social->user, 'email_verified', data_get($social->user, 'verified_email', false)), FILTER_VALIDATE_BOOLEAN);
+            if (! $email || ! $verified) {
+                return redirect()->route('login')->with('status', 'نحتاج حساب Google ببريد مؤكَّد لإنشاء حساب جديد.');
+            }
             // Apple sends the name only on the first authorisation, as JSON in the `user` field
             $appleName = trim(implode(' ', (array) data_get(json_decode((string) $request->input('user'), true), 'name', [])));
             $user = User::create([

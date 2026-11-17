@@ -7,6 +7,8 @@
   <div class="card">
     @include('partials.empty', ['icon' => 'i-calendar', 'title' => 'أضف علامة تجارية للتخطيط لها', 'text' => 'تُبنى الخطة على نبرة علامتك وجمهورها.', 'action' => ['إضافة علامة تجارية', route('brands.index')]])
   </div>
+@elseif(! auth()->user()->allows('planner'))
+  @include('partials.locked', ['title' => 'خطة المحتوى 🔒', 'text' => 'يكتب Brainify خطة يومية لحملتك: فكرة ونوع محتوى ونص مقترح لكل يوم. متاحة في باقة برو وبزنس.'])
 @else
 <form class="card" method="post" action="{{ route('planner.generate') }}" data-busy-form>
   @csrf

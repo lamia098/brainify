@@ -4,10 +4,12 @@
 @section('content')
 <div class="auth__intro">
   <h1>إنشاء حساب</h1>
-  <p>أسرع طريقة: Apple أو Google أو <a class="link" href="{{ route('login', ['via' => 'phone']) }}">رقم الجوال</a>.</p>
+  <p>@if($emailSignup ?? false)أسرع طريقة: حساب Google.@else أنشئ حسابك بحساب Google بضغطة واحدة. نستخدم Google لنتأكد أن كل حساب حقيقي.@endif</p>
 </div>
+@if(session('status'))<p class="alert alert--ok" role="status">{{ session('status') }}</p>@endif
 
 @include('partials.sso')
+@if($emailSignup ?? false)
 
 <form class="stack" method="post" action="{{ route('register') }}" novalidate>
   @csrf
@@ -36,6 +38,10 @@
   @include('partials.field-error', ['name' => 'terms'])
   <button class="btn btn--lg btn--block" type="submit">إنشاء الحساب</button>
 </form>
+
+@else
+<p class="muted" style="font-size:13px;text-align:center">بالمتابعة، أنت توافق على <a class="link" href="{{ route('terms') }}">الشروط وسياسة الخصوصية</a>.</p>
+@endif
 
 <p class="auth__switch">لديك حساب؟ <a class="link" href="{{ route('login') }}">سجّل الدخول</a></p>
 @endsection
