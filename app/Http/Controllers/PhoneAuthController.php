@@ -92,7 +92,7 @@ class PhoneAuthController extends Controller
         Auth::login($user, true);
         $request->session()->regenerate();
 
-        return AuthController::boardingPassFor($request, 'back', $request->session()->pull('url.intended', route('dashboard')));
+        return AuthController::boardingPassFor($request, 'back', $request->session()->pull('url.intended', route('home')));
     }
 
     public function change(Request $request)
@@ -138,6 +138,6 @@ class PhoneAuthController extends Controller
         Auth::login($user, true);
         $request->session()->regenerate();
 
-        return AuthController::boardingPassFor($request, 'new', route('brands.index'));
+        return AuthController::boardingPassFor($request, 'new', route('home'));
     }
 }

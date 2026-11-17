@@ -1258,3 +1258,10 @@ a { color: var(--gold-2); }
 .receipt { background: #FFFDF7; }
 .printer--vintage + .receipt-wrap .receipt { padding-top: 124px; }
 @media (max-width: 520px) { .printer--vintage .printer__crank { display: none; } .printer--vintage { width: calc(100% - 20px); } }
+.site-header__logout { display: contents; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; opacity: .85; }
+.linklike:hover { opacity: 1; text-decoration: underline; }
+@media (max-width: 640px) { .site-header__actions .btn { padding: 9px 14px; font-size: 13px; } }
+
+.site-nav__logout { display: none; }
+@media (max-width: 720px) { .site-nav__logout { display: block; } .site-nav__logout .linklike { width: 100%; text-align: start; padding: 10px 12px; font-weight: 600; color: var(--accent); } }

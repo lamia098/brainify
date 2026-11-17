@@ -11,9 +11,16 @@
         <a href="{{ route('home') }}#features">المزايا</a>
         <a href="{{ route('home') }}#how">طريقة العمل</a>
         <a href="{{ route('pricing') }}">الباقات</a>
+        @auth
+          <form method="post" action="{{ route('logout') }}" class="site-nav__logout">@csrf<button class="linklike" type="submit">تسجيل الخروج</button></form>
+        @endauth
       </nav>
       <div class="site-header__actions">
         @auth
+          <form method="post" action="{{ route('logout') }}" class="site-header__logout">
+            @csrf
+            <button class="btn btn--secondary" type="submit">تسجيل الخروج</button>
+          </form>
           <a class="btn" href="{{ route('dashboard') }}">لوحة التحكم</a>
         @else
           <a class="btn btn--secondary" href="{{ route('login') }}">تسجيل الدخول</a>
@@ -46,8 +53,13 @@
         <div>
           <h4>الحساب</h4>
           <ul>
-            <li><a href="{{ route('login') }}">تسجيل الدخول</a></li>
-            <li><a href="{{ route('register') }}">إنشاء حساب</a></li>
+            @auth
+              <li><a href="{{ route('dashboard') }}">لوحة التحكم</a></li>
+              <li><form method="post" action="{{ route('logout') }}">@csrf<button class="linklike" type="submit">تسجيل الخروج</button></form></li>
+            @else
+              <li><a href="{{ route('login') }}">تسجيل الدخول</a></li>
+              <li><a href="{{ route('register') }}">إنشاء حساب</a></li>
+            @endauth
           </ul>
         </div>
         <div>

@@ -81,7 +81,7 @@ class SocialAuthController extends Controller
         $request->session()->regenerate();
         Cookie::queue(Cookie::forget('apple_state'));
 
-        return AuthController::boardingPassFor($request, $isNew ? 'new' : 'back', $isNew ? route('brands.index') : route('dashboard'));
+        return AuthController::boardingPassFor($request, $isNew ? 'new' : 'back', route('home'));
     }
 
     /** Socialite reads config('services.*'); we keep the keys in config/brainify.php. */

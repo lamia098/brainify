@@ -48,7 +48,7 @@
     </div>
 
     <div class="boarding__cta">
-      <a class="btn btn--lg" href="{{ $ticket['next'] }}" data-board>{{ $isNew ? 'أضف علامتك التجارية' : 'ادخل إلى Brainify' }}</a>
+      <a class="btn btn--lg" href="{{ $ticket['next'] }}" data-board>ادخل إلى Brainify</a>
     </div>
   </main>
   @include('partials.scripts')

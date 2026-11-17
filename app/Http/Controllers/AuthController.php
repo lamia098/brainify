@@ -53,7 +53,7 @@ class AuthController extends Controller
         RateLimiter::clear($key);
         $request->session()->regenerate();
 
-        return $this->boardingPass($request, 'back', $request->session()->pull('url.intended', route('dashboard')));
+        return $this->boardingPass($request, 'back', $request->session()->pull('url.intended', route('home')));
     }
 
     public function showRegister()
@@ -74,7 +74,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return $this->boardingPass($request, 'new', route('brands.index'));
+        return $this->boardingPass($request, 'new', route('home'));
     }
 
     /** Every sign-in prints a boarding pass first; then the user continues to $next. */
@@ -94,7 +94,7 @@ class AuthController extends Controller
     {
         $ticket = $request->session()->pull('ticket');
         if (! $ticket) {
-            return redirect()->route('dashboard');
+            return redirect()->route('home');
         }
 
         return view('auth.welcome', ['ticket' => $ticket, 'user' => $request->user()]);
