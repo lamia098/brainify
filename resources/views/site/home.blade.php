@@ -79,6 +79,8 @@
 </section>
 
 {{-- HOW --------------------------------------------------------------------- --}}
+<div class="orn-band" aria-hidden="true"></div>
+
 <section class="section section--tight" id="how">
   <div class="container">
     <div class="section__head section__head--center">
@@ -162,6 +164,8 @@
     </div>
   </div>
 </section>
+
+<div class="orn-band" aria-hidden="true"></div>
 
 {{-- PLANS ----------------------------------------------------------------- --}}
 <section class="section section--tight" id="pricing">
